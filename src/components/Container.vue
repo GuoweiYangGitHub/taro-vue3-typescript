@@ -1,7 +1,10 @@
 <template>
   <view class="page">
     <!-- 头部自定义标题 -->
-    <view class="navbar" :style="{ paddingTop: systemInfo.safeArea.top + 20 + 'rpx'}">
+    <view
+      class="navbar"
+      :style="{ paddingTop: systemInfo.safeArea.top + 20 + 'rpx' }"
+    >
       <navbar
         :title="title"
         :isHideIcon="isHideIcon"
@@ -31,28 +34,28 @@ export default defineComponent({
   props: {
     title: {
       type: String,
-      default: '京A玩家俱乐部'
+      default: '京A玩家俱乐部',
     },
     // 是否展示按钮
     isHideIcon: {
       type: Boolean,
-      default: false
+      default: false,
     },
     // 是否自定义返回
     isCustomReturn: {
       type: Boolean,
-      default: false
+      default: false,
     },
     // 是否layout布局
     isLayout: {
       type: Boolean,
-      default: false
-    }
+      default: false,
+    },
   },
 
-  setup (props) {
+  setup(props) {
     const images = {
-      navbarBg
+      navbarBg,
     };
 
     const { systemInfo } = config;
@@ -64,10 +67,9 @@ export default defineComponent({
     return {
       images,
       systemInfo,
-      ...toRefs(props)
+      ...toRefs(props),
     };
-  }
-
+  },
 });
 </script>
 

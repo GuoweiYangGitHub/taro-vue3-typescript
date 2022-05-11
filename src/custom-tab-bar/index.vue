@@ -1,12 +1,30 @@
 <template>
   <view class="tabbar">
     <image class="tabbar-bg" :src="images.tabbarBg" mode="widthFix" alt="" />
-      <view class="tabbar-con" >
-        <view v-for="(item, i) in tabList" :class="['block', item.className]" :key="i"  @click="tabClick(item, i)">
-          <image :style="item.style" :src="defaultStore.customTabbarActive ? item.activeImage: item.defaultImage "></image>
-          <view :class="['tabbar-txt', defaultStore.customTabbarActive == i ? 'active' : '' ]">{{ item.title }}</view>
-        </view>
+    <view class="tabbar-con">
+      <view
+        v-for="(item, i) in tabList"
+        :class="['block', item.className]"
+        :key="i"
+        @click="tabClick(item, i)"
+      >
+        <image
+          :style="item.style"
+          :src="
+            defaultStore.customTabbarActive
+              ? item.activeImage
+              : item.defaultImage
+          "
+        ></image>
+        <view
+          :class="[
+            'tabbar-txt',
+            defaultStore.customTabbarActive == i ? 'active' : '',
+          ]"
+          >{{ item.title }}</view
+        >
       </view>
+    </view>
   </view>
 </template>
 
@@ -21,7 +39,7 @@ import {
   tabbarCenterDefault,
   tabbarCenterActive,
   tabbarBadgeHallDefault,
-  tabbarBadgeHallActive
+  tabbarBadgeHallActive,
 } from '@/assets/index';
 
 export default defineComponent({
@@ -31,7 +49,7 @@ export default defineComponent({
 
   props: {},
 
-  setup () {
+  setup() {
     const images = {
       tabbarBg,
       tabbarHomeDefault,
@@ -39,10 +57,10 @@ export default defineComponent({
       tabbarCenterDefault,
       tabbarCenterActive,
       tabbarBadgeHallDefault,
-      tabbarBadgeHallActive
+      tabbarBadgeHallActive,
     };
 
-    const defaultStore =  useDefaultStore();
+    const defaultStore = useDefaultStore();
 
     const state = reactive({
       tabList: [
@@ -57,9 +75,9 @@ export default defineComponent({
             top: '50%',
             transform: 'translate(-50%,-50%)',
             width: '59rpx',
-            height: '60rpx'
+            height: '60rpx',
           },
-          url: '/pages/index/index'
+          url: '/pages/index/index',
         },
         {
           defaultImage: images.tabbarBadgeHallDefault,
@@ -71,9 +89,9 @@ export default defineComponent({
             left: '66rpx',
             top: '10rpx',
             width: '116rpx',
-            height: '116rpx'
+            height: '116rpx',
           },
-          url: '/pages/badgeHall/index'
+          url: '/pages/badgeHall/index',
         },
         {
           defaultImage: images.tabbarCenterDefault,
@@ -86,19 +104,19 @@ export default defineComponent({
             top: '50%',
             transform: 'translate(-50%,-50%)',
             width: '78rpx',
-            height: '94rpx'
+            height: '94rpx',
           },
-          url: '/pages/center/index'
-        }
-      ]
+          url: '/pages/center/index',
+        },
+      ],
     });
 
     // tab切换
-    function tabClick (e, i: number) {
+    function tabClick(e, i: number) {
       console.log(e.url, 'eee');
 
       defaultStore.$patch({
-        customTabbarActive: i
+        customTabbarActive: i,
       });
 
       Taro.switchTab({
@@ -106,9 +124,9 @@ export default defineComponent({
         fail: (err) => {
           Taro.showToast({
             icon: 'none',
-            title: `跳转失败:${err}`
+            title: `跳转失败:${err}`,
           });
-        }
+        },
       });
     }
 
@@ -117,24 +135,24 @@ export default defineComponent({
       tabClick,
       defaultStore,
       state,
-      images
+      images,
     };
   },
 
   // onLoad
-  onLoad () {},
+  onLoad() {},
 
   // onReady
-  onReady () {},
+  onReady() {},
 
   // 对应 onShow
-  onShow () {},
+  onShow() {},
 
   // 对应 onHide
-  onHide () {},
+  onHide() {},
 
   // 对应 onPullDownRefresh
-  onPullDownRefresh () {}
+  onPullDownRefresh() {},
 });
 </script>
 
@@ -163,7 +181,7 @@ export default defineComponent({
   display: flex;
   position: absolute;
   left: 0;
-  top:0;
+  top: 0;
   z-index: 2;
 
   .block {

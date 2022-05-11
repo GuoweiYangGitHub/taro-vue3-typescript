@@ -1,46 +1,46 @@
 <template>
- <container title="商城">
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
-   <view>  商城  </view>
+  <container title="商城">
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
+    <view> 商城 </view>
   </container>
 </template>
 
@@ -49,9 +49,8 @@ import { defineComponent } from 'vue';
 import './index.scss';
 
 export default defineComponent({
-  setup () {
-    return {
-    };
-  }
+  setup() {
+    return {};
+  },
 });
 </script>

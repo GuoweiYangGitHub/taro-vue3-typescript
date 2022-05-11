@@ -1,8 +1,6 @@
 <template>
- <container title="京A玩家俱乐部" isLayout isHideIcon>
-   <view>
-     徽章馆
-   </view>
+  <container title="京A玩家俱乐部" isLayout isHideIcon>
+    <view> 徽章馆 </view>
   </container>
 </template>
 
@@ -12,17 +10,16 @@ import './index.scss';
 import { useDefaultStore } from '@/store/index';
 
 export default defineComponent({
-
-  setup () {
+  setup() {
     // 修改tab
     const defaultStore = useDefaultStore();
     defaultStore.$patch({
-      customTabbarActive: 1
+      customTabbarActive: 1,
     });
 
     return {
-      defaultStore
+      defaultStore,
     };
-  }
+  },
 });
 </script>

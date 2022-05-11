@@ -1,7 +1,7 @@
 <template>
- <container title="京A玩家俱乐部" isLayout isHideIcon>
-   <view>
-      <view class="webfont">{{userInfo.nickname}}</view>
+  <container title="京A玩家俱乐部" isLayout isHideIcon>
+    <view>
+      <view class="webfont">{{ userInfo.nickname }}</view>
       <image :src="userInfo.avatar"></image>
       <view>{{ userInfo.point }}积分</view>
       <nut-button type="primary">主要按钮</nut-button>
@@ -49,8 +49,7 @@
       <view>1233123</view>
       <view>bottom</view>
       <view @click="goMall">去商城</view>
-
-   </view>
+    </view>
   </container>
 </template>
 
@@ -64,12 +63,11 @@ import { defineComponent } from 'vue';
 import { brandList } from '@/api/index';
 export default defineComponent({
   setup () {
-
     afterAuthDidShow(() => {
       getBannerList();
       console.log('页面加载中。。。');
     });
-const
+
     const store = useUserStore();
     const { userInfo } = storeToRefs(store);
     console.log(userInfo, 'userInfo');
@@ -82,7 +80,7 @@ const
 
     // 获取bannerlist
     async function getBannerList () {
-      const res:any = await brandList();
+      const res: any = await brandList();
       console.log('getBannerList', res.data);
     }
 
@@ -96,9 +94,7 @@ const
       userInfo,
       defaultStore,
       goMall
-
     };
   }
-
 });
 </script>

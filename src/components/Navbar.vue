@@ -24,60 +24,59 @@ export default defineComponent({
     // 标题
     title: {
       type: String,
-      required: true
+      required: true,
     },
     // 是否隐藏icon
     isHideIcon: {
       type: Boolean,
-      default: false
+      default: false,
     },
     // 是否自定义返回
     isCustomReturn: {
       type: Boolean,
-      default: false
-    }
+      default: false,
+    },
   },
 
-  setup (props) {
-    function goBack () {
+  setup(props) {
+    function goBack() {
       Taro.navigateBack({
         delta: 1,
         fail: () => {
           Taro.switchTab({
-            url: '/pages/index/index'
+            url: '/pages/index/index',
           });
-        }
+        },
       });
     }
 
     return {
       ...toRefs(props),
-      goBack
+      goBack,
     };
-  }
-
+  },
 });
 </script>
 
 <style lang="scss">
- .navbar-con {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    position: relative;
+.navbar-con {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
 
-    .navbar-title {
-      font-size: 42px;
-    }
+  .navbar-title {
+    font-size: 42px;
   }
+}
 
-  .return-back {
-    position: absolute !important;
-    left: 20px !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-  }
+.return-back {
+  position: absolute !important;
+  left: 20px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
 </style>
