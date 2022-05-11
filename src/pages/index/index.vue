@@ -47,6 +47,8 @@
       <view>1233123</view>
       <view>1233123</view>
       <view>1233123</view>
+
+
       <view>bottom</view>
       <view @click="goMall">去商城</view>
     </view>
