@@ -1,4 +1,4 @@
-import request from '@/api/request';
+import request from '@/api/request'
 
 // 获取用户总乐感值
 export function getTotalPoint (data = {}) {
@@ -6,5 +6,5 @@ export function getTotalPoint (data = {}) {
     url: 'point/total',
     method: 'POST',
     data
-  });
+  })
 }

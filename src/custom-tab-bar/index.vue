@@ -19,7 +19,7 @@
         <view
           :class="[
             'tabbar-txt',
-            defaultStore.customTabbarActive == i ? 'active' : '',
+            defaultStore.customTabbarActive == i ? 'active' : ''
           ]"
           >{{ item.title }}</view
         >
@@ -29,9 +29,9 @@
 </template>
 
 <script lang="ts">
-import Taro from '@tarojs/taro';
-import { defineComponent, toRefs, reactive } from 'vue';
-import { useDefaultStore } from '@/store/index';
+import Taro from '@tarojs/taro'
+import { defineComponent, toRefs, reactive } from 'vue'
+import { useDefaultStore } from '@/store/index'
 import {
   tabbarBg,
   tabbarHomeDefault,
@@ -39,8 +39,8 @@ import {
   tabbarCenterDefault,
   tabbarCenterActive,
   tabbarBadgeHallDefault,
-  tabbarBadgeHallActive,
-} from '@/assets/index';
+  tabbarBadgeHallActive
+} from '@/assets/index'
 
 export default defineComponent({
   name: 'Tabbar',
@@ -57,10 +57,10 @@ export default defineComponent({
       tabbarCenterDefault,
       tabbarCenterActive,
       tabbarBadgeHallDefault,
-      tabbarBadgeHallActive,
-    };
+      tabbarBadgeHallActive
+    }
 
-    const defaultStore = useDefaultStore();
+    const defaultStore = useDefaultStore()
 
     const state = reactive({
       tabList: [
@@ -75,9 +75,9 @@ export default defineComponent({
             top: '50%',
             transform: 'translate(-50%,-50%)',
             width: '59rpx',
-            height: '60rpx',
+            height: '60rpx'
           },
-          url: '/pages/index/index',
+          url: '/pages/index/index'
         },
         {
           defaultImage: images.tabbarBadgeHallDefault,
@@ -89,9 +89,9 @@ export default defineComponent({
             left: '66rpx',
             top: '10rpx',
             width: '116rpx',
-            height: '116rpx',
+            height: '116rpx'
           },
-          url: '/pages/badgeHall/index',
+          url: '/pages/badgeHall/index'
         },
         {
           defaultImage: images.tabbarCenterDefault,
@@ -104,30 +104,30 @@ export default defineComponent({
             top: '50%',
             transform: 'translate(-50%,-50%)',
             width: '78rpx',
-            height: '94rpx',
+            height: '94rpx'
           },
-          url: '/pages/center/index',
-        },
-      ],
-    });
+          url: '/pages/center/index'
+        }
+      ]
+    })
 
     // tab切换
     function tabClick(e, i: number) {
-      console.log(e.url, 'eee');
+      console.log(e.url, 'eee')
 
       defaultStore.$patch({
-        customTabbarActive: i,
-      });
+        customTabbarActive: i
+      })
 
       Taro.switchTab({
         url: e.url,
         fail: (err) => {
           Taro.showToast({
             icon: 'none',
-            title: `跳转失败:${err}`,
-          });
-        },
-      });
+            title: `跳转失败:${err}`
+          })
+        }
+      })
     }
 
     return {
@@ -135,8 +135,8 @@ export default defineComponent({
       tabClick,
       defaultStore,
       state,
-      images,
-    };
+      images
+    }
   },
 
   // onLoad
@@ -152,8 +152,8 @@ export default defineComponent({
   onHide() {},
 
   // 对应 onPullDownRefresh
-  onPullDownRefresh() {},
-});
+  onPullDownRefresh() {}
+})
 </script>
 
 <style lang="scss">

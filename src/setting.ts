@@ -1,30 +1,30 @@
 // 小程序的一些默认配置
-import Taro from '@tarojs/taro';
-import { ConfigSetting } from '/@/types/setting';
-const { miniProgram } = Taro.getAccountInfoSync();
-const systemInfo = Taro.getSystemInfoSync();
+import Taro from '@tarojs/taro'
+import { ConfigSetting } from '/@/types/setting'
+const { miniProgram } = Taro.getAccountInfoSync()
+const systemInfo = Taro.getSystemInfoSync()
 
 // 根据版本切换不同域名
 function checkEnvVersionHost (envVersion: string) {
-  let host = ''; // 域名
+  let host = '' // 域名
 
   /** develop: 开发版, trial: 体验版, release: 正式版 **/
   switch (envVersion) {
   case 'develop':
-    host = 'https://test-tbgapplet.cbg.pub';
-    break;
+    host = 'https://test-tbgapplet.cbg.pub'
+    break
   case 'trial':
-    host = 'https://test-tbgapplet.cbg.pub';
-    break;
+    host = 'https://test-tbgapplet.cbg.pub'
+    break
   case 'release':
-    host = 'https://tbgapplet.cbg.pub';
-    break;
+    host = 'https://tbgapplet.cbg.pub'
+    break
   default:
-    host = 'https://tbgapplet.cbg.pub';
-    break;
+    host = 'https://tbgapplet.cbg.pub'
+    break
   }
 
-  return host;
+  return host
 }
 
 const setting:ConfigSetting = {
@@ -76,6 +76,6 @@ const setting:ConfigSetting = {
     releaseUrl: 'https://cdp.cbg.pub/!/cep4/cep-api2/tracking',
     uatUrl: 'https://cdp.cbg.pub/!/cep4/cep-api2/tracking'
   }
-};
+}
 
-export default setting;
+export default setting

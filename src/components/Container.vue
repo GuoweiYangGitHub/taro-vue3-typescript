@@ -23,9 +23,9 @@
 </template>
 
 <script lang="ts">
-import config from '@/setting';
-import { defineComponent, toRefs, onMounted } from 'vue';
-import { navbarBg } from '@/assets/index';
+import config from '@/setting'
+import { defineComponent, toRefs, onMounted } from 'vue'
+import { navbarBg } from '@/assets/index'
 export default defineComponent({
   name: 'Container',
 
@@ -34,43 +34,43 @@ export default defineComponent({
   props: {
     title: {
       type: String,
-      default: '京A玩家俱乐部',
+      default: '京A玩家俱乐部'
     },
     // 是否展示按钮
     isHideIcon: {
       type: Boolean,
-      default: false,
+      default: false
     },
     // 是否自定义返回
     isCustomReturn: {
       type: Boolean,
-      default: false,
+      default: false
     },
     // 是否layout布局
     isLayout: {
       type: Boolean,
-      default: false,
-    },
+      default: false
+    }
   },
 
   setup(props) {
     const images = {
-      navbarBg,
-    };
+      navbarBg
+    }
 
-    const { systemInfo } = config;
+    const { systemInfo } = config
 
     onMounted(() => {
-      console.log('组件加载');
-    });
+      console.log('组件加载')
+    })
 
     return {
       images,
       systemInfo,
-      ...toRefs(props),
-    };
-  },
-});
+      ...toRefs(props)
+    }
+  }
+})
 </script>
 
 <style lang="scss">

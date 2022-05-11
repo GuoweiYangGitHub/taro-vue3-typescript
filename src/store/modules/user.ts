@@ -1,11 +1,11 @@
-import { defineStore } from 'pinia';
-import Taro from '@tarojs/taro';
-import { login, getUserInfo } from '@/api/index';
-import config from '@/setting';
+import { defineStore } from 'pinia'
+import Taro from '@tarojs/taro'
+import { login, getUserInfo } from '@/api/index'
+import config from '@/setting'
 
-const { envVersion } = config;
+const { envVersion } = config
 
-import Log from '~/packages/log/index';
+import Log from '~/packages/log/index'
 // 定义用户信息
 export default defineStore('userInfo', {
   state: () => ({
@@ -51,17 +51,17 @@ export default defineStore('userInfo', {
         Taro.login({
           success (res) {
             if (res.code) {
-              resolve(res.code);
+              resolve(res.code)
             } else {
               Taro.showToast({
                 title: '登录失败，请重新进入小程序',
                 icon: 'none',
                 duration: 3000
-              });
+              })
             }
           }
-        });
-      });
+        })
+      })
     },
 
     // 登录
@@ -71,13 +71,13 @@ export default defineStore('userInfo', {
         query: {
           ...data
         }
-      });
+      })
 
       // 处理来源
-      const channel = this.handleChannel(data);
+      const channel = this.handleChannel(data)
 
       // 获取微信code
-      const wxCode = await this.getWxCode();
+      const wxCode = await this.getWxCode()
 
       const odata = {
         appId: config.appid,
@@ -86,59 +86,59 @@ export default defineStore('userInfo', {
         channel: '',
         source: '1001',
         code: wxCode
-      };
+      }
 
       // 登录
-      const res: any = await login(odata);
+      const res: any = await login(odata)
       this.$patch({
         isLoginComplate: true,
         loginInfo: {
           ...res.data
         }
-      });
+      })
 
-      const { token } = res.data;
+      const { token } = res.data
 
-      console.log(res.data, 'res');
+      console.log(res.data, 'res')
 
       // 埋点设置
       // this.carlsberg('set', 'user', 'openid', openid); // 设置openid
 
-      Log.info('登录信息：', JSON.stringify(data.data));
+      Log.info('登录信息：', JSON.stringify(data.data))
       // 设置token
-      Taro.setStorageSync(envVersion + '-token', token);
+      Taro.setStorageSync(envVersion + '-token', token)
 
       // 获取用户信息
-      await this.getUserInfo();
+      await this.getUserInfo()
     },
 
     // 获取用户信息
     async getUserInfo () {
-      const res: any = await getUserInfo();
+      const res: any = await getUserInfo()
       this.$patch({
         isGetUserInfo: true,
         userInfo: {
           ...res.data
         }
-      });
+      })
 
-      console.log('userInfo', res.data.nickname);
+      console.log('userInfo', res.data.nickname)
     },
 
     handleChannel (options: any) {
       let channel = {
         ...options
-      };
+      }
 
       // ================== 这里 ↓ ===================
       // 动态处理来源的招募状态
       if (options.from) {
-        const fromChannel = this.handleFromChannel(options.from);
-        channel = Object.assign({}, fromChannel);
+        const fromChannel = this.handleFromChannel(options.from)
+        channel = Object.assign({}, fromChannel)
       }
       // ================== 这里 ↑ ===================
 
-      return channel;
+      return channel
     },
 
     /**
@@ -158,37 +158,37 @@ export default defineStore('userInfo', {
         'channel_Share',
         'SOURCE_PG',
         'channel_others'
-      ];
+      ]
 
       const channel = {
         registerChannel: '',
         registerSubChannel: ''
-      };
+      }
 
       // 通过按钮或三个点去分享招募
       if (from.includes(';frmopnid:')) {
-        channel.registerChannel = 'channel_Share';
-        channel.registerSubChannel = '';
+        channel.registerChannel = 'channel_Share'
+        channel.registerSubChannel = ''
       }
-      console.log('channel:', channel);
-      const regExpChannel = /cpid\:(.*)\;mpid/;
-      const regExpSubChannel = /cid\:(.*)\;adfmt/;
+      console.log('channel:', channel)
+      const regExpChannel = /cpid\:(.*)\;mpid/
+      const regExpSubChannel = /cid\:(.*)\;adfmt/
 
-      const registerChannel = regExpChannel.exec(from);
-      const registerSubChannel = regExpSubChannel.exec(from);
+      const registerChannel = regExpChannel.exec(from)
+      const registerSubChannel = regExpSubChannel.exec(from)
       const registerSubChannelStr: any =
-        registerSubChannel && registerSubChannel[1];
+        registerSubChannel && registerSubChannel[1]
 
       if (
         registerChannel &&
         registerChannel[1] &&
         registerChannelList.includes(registerSubChannelStr)
       ) {
-        channel.registerChannel = registerChannel[1];
-        channel.registerSubChannel = registerSubChannelStr;
+        channel.registerChannel = registerChannel[1]
+        channel.registerSubChannel = registerSubChannelStr
       }
 
-      return channel;
+      return channel
     }
   }
-});
+})

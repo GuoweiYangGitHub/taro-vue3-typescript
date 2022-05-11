@@ -5,21 +5,21 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
-import './index.scss';
-import { useDefaultStore } from '@/store/index';
+import { defineComponent } from 'vue'
+import './index.scss'
+import { useDefaultStore } from '@/store/index'
 
 export default defineComponent({
   setup() {
     // 修改tab
-    const defaultStore = useDefaultStore();
+    const defaultStore = useDefaultStore()
     defaultStore.$patch({
-      customTabbarActive: 1,
-    });
+      customTabbarActive: 1
+    })
 
     return {
-      defaultStore,
-    };
-  },
-});
+      defaultStore
+    }
+  }
+})
 </script>

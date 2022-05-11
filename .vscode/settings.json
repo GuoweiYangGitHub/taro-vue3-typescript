@@ -6,24 +6,15 @@
   "editor.renderWhitespace": "all",
   "files.eol": "\n",
   "files.encoding": "utf8",
-  "files.autoSaveDelay": 3000,
   "editor.tabCompletion": "on",
-  "git.confirmSync": false,
   "javascript.format.insertSpaceBeforeFunctionParenthesis": true,
-  "workbench.iconTheme": "material-icon-theme",
-  "workbench.colorTheme": "One Dark Pro",
-
+  "typescript.format.insertSpaceBeforeFunctionParenthesis": true,
+  "workbench.startupEditor": "newUntitledFile",
   "search.exclude": {
     "**/node_modules": true,
     "**/bower_components": true,
     "**/*.code-search": true,
-    "**/settings.json": true,
-    "**/miniprogram_npm": true
-  },
-  "files.associations": {
-    "*.cjson": "jsonc",
-    "*.wxss": "css",
-    "*.wxs": "javascript"
+    "**/settings.json": true
   },
   "[vue]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
@@ -50,11 +41,9 @@
   "[typescriptreact]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "prettier.semi":false,
-  "prettier.singleQuote":true,
+
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": true,
-    "source.organizeImports": false
+    "source.fixAll.eslint": true
   },
   "eslint.validate": [
     "javascript",
@@ -71,13 +60,10 @@
     },
     "editor.suggest.insertMode": "replace"
   },
+
+  "php.validate.executablePath": "",
   "emmet.includeLanguages": {
     "wxml": "html"
   },
   "typescript.updateImportsOnFileMove.enabled": "always",
-  "gitlens.advanced.messages": {
-    "suppressGitMissingWarning": true
-  },
-  "files.autoSave": "afterDelay",
-  "workbench.editor.showTabs": true
 }

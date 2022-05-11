@@ -1,4 +1,4 @@
-import request from '@/api/request';
+import request from '@/api/request'
 
 // 首页品牌内容
 export function brandList (data = {}) {
@@ -6,7 +6,7 @@ export function brandList (data = {}) {
     url: 'brand/list',
     method: 'POST',
     data
-  });
+  })
 }
 
 // 首页品牌内容点赞
@@ -15,5 +15,5 @@ export function brandLike (data = {}) {
     url: 'brand/like',
     method: 'POST',
     data
-  });
+  })
 }

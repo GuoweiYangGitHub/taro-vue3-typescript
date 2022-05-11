@@ -45,12 +45,12 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
-import './index.scss';
+import { defineComponent } from 'vue'
+import './index.scss'
 
 export default defineComponent({
   setup() {
-    return {};
-  },
-});
+    return {}
+  }
+})
 </script>

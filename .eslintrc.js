@@ -24,7 +24,7 @@ module.exports = {
       'single', // backtick、double、single
     ],
     // 要求或禁止使用分号代替 ASI
-    semi: ['error', 'always'],
+    semi: ['error', 'never'],
     'no-console': [
       'off',
       {
@@ -34,7 +34,7 @@ module.exports = {
     // 禁止空格和 tab 的混合缩进
     'no-mixed-spaces-and-tabs': ['error', 'smart-tabs'],
     // 强制在 function的左括号之前使用一致的空格
-    'space-before-function-paren': [2, 'always'],
+    // 'space-before-function-paren': [2, 'always'],
     // 禁止或强制在单行代码块中使用空格(禁用)
     'block-spacing': [1, 'never'],
 

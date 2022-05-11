@@ -12,8 +12,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, toRefs } from 'vue';
-import Taro from '@tarojs/taro';
+import { defineComponent, toRefs } from 'vue'
+import Taro from '@tarojs/taro'
 
 export default defineComponent({
   name: 'Navbar',
@@ -24,18 +24,18 @@ export default defineComponent({
     // 标题
     title: {
       type: String,
-      required: true,
+      required: true
     },
     // 是否隐藏icon
     isHideIcon: {
       type: Boolean,
-      default: false,
+      default: false
     },
     // 是否自定义返回
     isCustomReturn: {
       type: Boolean,
-      default: false,
-    },
+      default: false
+    }
   },
 
   setup(props) {
@@ -44,18 +44,18 @@ export default defineComponent({
         delta: 1,
         fail: () => {
           Taro.switchTab({
-            url: '/pages/index/index',
-          });
-        },
-      });
+            url: '/pages/index/index'
+          })
+        }
+      })
     }
 
     return {
       ...toRefs(props),
-      goBack,
-    };
-  },
-});
+      goBack
+    }
+  }
+})
 </script>
 
 <style lang="scss">

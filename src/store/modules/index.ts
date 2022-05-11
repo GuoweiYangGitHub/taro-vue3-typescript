@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia';
+import { defineStore } from 'pinia'
 
 // 全局状态管理
 export default defineStore('index', {
@@ -8,4 +8,4 @@ export default defineStore('index', {
 
     isScan: false
   })
-});
+})

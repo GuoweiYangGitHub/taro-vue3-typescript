@@ -1,11 +1,11 @@
-import { createApp } from 'vue';
-import { createPinia } from 'pinia';
-import './app.scss';
-import { mountedGlobalComponent, mountedNutui } from '@/plugins/index';
-import sendCepTrack from '~/packages/cepTrack/index';
-import { useUserStore } from '@/store/index';
-import Taro from '@tarojs/taro';
-import config from '@/setting';
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import './app.scss'
+import { mountedGlobalComponent, mountedNutui } from '@/plugins/index'
+import sendCepTrack from '~/packages/cepTrack/index'
+import { useUserStore } from '@/store/index'
+import Taro from '@tarojs/taro'
+import config from '@/setting'
 const app = createApp({
 
   setup () {
@@ -13,22 +13,22 @@ const app = createApp({
     Taro.onPageNotFound(() => {
       Taro.switchTab({
         url: '/pages/index/index'
-      });
-    });
+      })
+    })
 
   },
 
   // 可以使用所有的 Vue 生命周期方法
   async mounted () {
-    console.log('mounted');
+    console.log('mounted')
   },
 
   // 对应 onLaunch
   async onLaunch (options) {
-    console.log('onLaunch', options);
+    console.log('onLaunch', options)
     // ================ 注册登录 ===================
-    const userStore = useUserStore();
-    userStore.registerLogin(options.query);
+    const userStore = useUserStore()
+    userStore.registerLogin(options.query)
     // ================ 注册登录 ===================
 
     // 加载字体
@@ -38,9 +38,9 @@ const app = createApp({
       source: `url(${config.fontFamilyUrl})`,
       success (res) {},
       fail (res) {
-        console.log(res);
+        console.log(res)
       }
-    });
+    })
 
   },
 
@@ -48,28 +48,28 @@ const app = createApp({
   onShow (options) {
     // cep埋点
     if (options.query.ev === 'type:cepac') {
-      sendCepTrack(options.query);
+      sendCepTrack(options.query)
     }
-    console.log('onShow', options);
+    console.log('onShow', options)
   },
 
   // 对应 onHide
   onHide () {
-    console.log('onHide');
+    console.log('onHide')
   }
 
-});
+})
 
 // ============= 挂载store ===================
-app.use(createPinia());
+app.use(createPinia())
 // ============= 挂载store ===================
 
 // ============= 注册全局组件 ===================
-mountedGlobalComponent(app);
+mountedGlobalComponent(app)
 // ============= 注册全局组件 ===================
 
 // ============= 注册nutui ===================
-mountedNutui(app);
+mountedNutui(app)
 // ============= 注册nutui ===================
 
-export default app;
+export default app

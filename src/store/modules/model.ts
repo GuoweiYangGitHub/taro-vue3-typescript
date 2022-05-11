@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia';
+import { defineStore } from 'pinia'
 
 // 定义模态框
 export default defineStore('model', {
@@ -6,4 +6,4 @@ export default defineStore('model', {
     allowAuthSuccessOnoff: false,
     allowRepeatScanOnoff: false
   })
-});
+})

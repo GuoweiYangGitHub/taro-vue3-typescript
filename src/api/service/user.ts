@@ -1,4 +1,4 @@
-import request from '@/api/request';
+import request from '@/api/request'
 
 // 登录
 export function login (data = {}) {
@@ -6,7 +6,7 @@ export function login (data = {}) {
     url: 'login',
     method: 'POST',
     data
-  });
+  })
 }
 
 // 获取用户信息
@@ -15,7 +15,7 @@ export function getUserInfo (data = {}) {
     url: 'member/info',
     method: 'POST',
     data
-  });
+  })
 }
 
 // 更新保存用户信息
@@ -24,7 +24,7 @@ export function expansionInfo (data = {}) {
     url: 'member/update/expansionInfo',
     method: 'POST',
     data
-  });
+  })
 }
 
 // 绑定手机号
@@ -33,7 +33,7 @@ export function bindPhone (data = {}) {
     url: 'bindPhone',
     method: 'POST',
     data
-  });
+  })
 }
 
 // 授权位置信息
@@ -42,7 +42,7 @@ export function authorizeLocation (data = {}) {
     url: 'mission/authorizeLocation',
     method: 'POST',
     data
-  });
+  })
 }
 
 // 扫码接口
@@ -52,7 +52,7 @@ export function scanCode (data = {}) {
     method: 'POST',
     isShowError: false,
     data
-  });
+  })
 }
 
 // 保存订阅消息
@@ -61,7 +61,7 @@ export function saveSubscribe (data = {}) {
     url: 'message/save',
     method: 'POST',
     data
-  });
+  })
 }
 
 // 账户注销
@@ -70,7 +70,7 @@ export function userLogout (data = {}) {
     url: 'member/withdraw',
     method: 'POST',
     data
-  });
+  })
 }
 
 // 注销前查询用户订单
@@ -79,5 +79,5 @@ export function queryOrder (data = {}) {
     url: 'member/withdraw/valid',
     method: 'POST',
     data
-  });
+  })
 }

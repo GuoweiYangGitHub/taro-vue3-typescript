@@ -54,47 +54,47 @@
 </template>
 
 <script lang="ts">
-import Taro from '@tarojs/taro';
-import { useUserStore, useDefaultStore } from '@/store/index';
-import { storeToRefs } from 'pinia';
-import { afterAuthDidShow } from '@/hooks/index';
-import './index.scss';
-import { defineComponent } from 'vue';
-import { brandList } from '@/api/index';
+import Taro from '@tarojs/taro'
+import { useUserStore, useDefaultStore } from '@/store/index'
+import { storeToRefs } from 'pinia'
+import { afterAuthDidShow } from '@/hooks/index'
+import './index.scss'
+import { defineComponent } from 'vue'
+import { brandList } from '@/api/index'
 export default defineComponent({
-  setup () {
+  setup() {
     afterAuthDidShow(() => {
-      getBannerList();
-      console.log('页面加载中。。。');
-    });
+      getBannerList()
+      console.log('页面加载中。。。')
+    })
 
-    const store = useUserStore();
-    const { userInfo } = storeToRefs(store);
-    console.log(userInfo, 'userInfo');
+    const store = useUserStore()
+    const { userInfo } = storeToRefs(store)
+    console.log(userInfo, 'userInfo')
 
     // 修改tab
-    const defaultStore = useDefaultStore();
+    const defaultStore = useDefaultStore()
     defaultStore.$patch({
       customTabbarActive: 0
-    });
+    })
 
     // 获取bannerlist
-    async function getBannerList () {
-      const res: any = await brandList();
-      console.log('getBannerList', res.data);
+    async function getBannerList() {
+      const res: any = await brandList()
+      console.log('getBannerList', res.data)
     }
 
-    function goMall () {
+    function goMall() {
       Taro.navigateTo({
         url: '/pages/mall/shop/index'
-      });
+      })
     }
 
     return {
       userInfo,
       defaultStore,
       goMall
-    };
+    }
   }
-});
+})
 </script>
