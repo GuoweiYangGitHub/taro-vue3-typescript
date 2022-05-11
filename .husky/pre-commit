@@ -5,4 +5,6 @@
 
 # Format and submit code according to lintstagedrc.js configuration
 npm run lint:eslint
-echo '恭喜代码通过检测，正在提交！'
+npm run lint:prettier
+
+echo '======================= 恭喜代码通过检测，正在提交! ======================='
