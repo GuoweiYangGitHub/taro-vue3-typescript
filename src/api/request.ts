@@ -7,8 +7,16 @@ const { host, prefix, clientCode, shaKey, envVersion } = config
 const s = new S(shaKey) // 加密类初始化
 console.log(config, 'config')
 export const request = (params) => {
-
-  const { url, data, method, header, isLoading = true, isShowError = true, timeout = 20000, ...otherData } = params
+  const {
+    url,
+    data,
+    method,
+    header,
+    isLoading = true,
+    isShowError = true,
+    timeout = 20000,
+    ...otherData
+  } = params
 
   if (isLoading) {
     Taro.showLoading({
@@ -17,13 +25,12 @@ export const request = (params) => {
   }
 
   return new Promise((resolve, reject) => {
-
     const token = Taro.getStorageSync(envVersion + '-token')
 
     const { sign, t } = s.s()
 
     const defaultHeader = {
-      'Authorization': `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
       'content-type': 'application/json', // 默认值
       clientCode,
       timeStamp: t,
@@ -37,8 +44,7 @@ export const request = (params) => {
       data, // 请求参数
       header: Object.assign(defaultHeader, header), // 相同header设置将覆盖默认
       timeout: timeout, // 设置超时
-      success (res) {
-
+      success(res) {
         // 隐藏loading
         if (isLoading) {
           Taro.hideLoading()
@@ -65,9 +71,9 @@ export const request = (params) => {
         }
 
         // 请求成功
-        resolve({success: true, ...res.data})
+        resolve({ success: true, ...res.data })
       },
-      fail (err) {
+      fail(err) {
         if (isLoading) {
           Taro.hideLoading()
         }
@@ -84,7 +90,7 @@ export const request = (params) => {
   })
 }
 
-function showErrorToast (msg: any) {
+function showErrorToast(msg: any) {
   Taro.showToast({
     title: msg,
     icon: 'none'

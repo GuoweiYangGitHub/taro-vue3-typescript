@@ -50,15 +50,14 @@ export default defineStore('userInfo', {
       return new Promise((resolve) => {
         Taro.login({
           success (res) {
-            if (res.code) {
-              resolve(res.code)
-            } else {
+            if (res.code) {resolve(res.code)} else {
               Taro.showToast({
                 title: '登录失败，请重新进入小程序',
                 icon: 'none',
                 duration: 3000
               })
             }
+
           }
         })
       })

@@ -20,9 +20,8 @@ export function uploadPicture (options) {
         sign
       },
       success: (res) => {
-        if (res.statusCode === 200) {
-          resolve(res.data)
-        }
+        if (res.statusCode === 200) {resolve(res.data)}
+
         reject(res.data)
       },
       fail: (err) => {
