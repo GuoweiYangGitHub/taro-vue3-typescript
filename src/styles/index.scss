@@ -1,0 +1,31 @@
+
+// scss 类形式
+// @mixin alert($text-color, $background) {
+//   color: $text-color;
+//   background-color: $background;
+//   a {
+//     color: darken($color: $text-color, $amount: 10%); // $text-color颜色加深10%
+//   }
+// }
+
+// 使用变量
+// @include alert(#8a6b3a, #fcf8e3);
+
+// 继承
+// @extend 类名;
+
+// map形式
+// $colors: (
+//   light: #ffffff,
+//   dark: #000000,
+// );
+// @function color($key) {
+//   @return map-get($map: $colors, $key: $key);
+// }
+// 使用
+// background-color: color(light);
+
+@mixin navbarBg() {
+  background-image: url(https://img.cbg.pub/crm/files/33b96271-9d54-ba32-8d49-ad7fcd3d6bb11652246612.png);
+  background-size: 750px 560px;
+}

@@ -1,0 +1,83 @@
+{
+  "editor.tabSize": 2,
+  "editor.fontSize": 14,
+  "editor.formatOnSave": false,
+  "editor.lineNumbers": "on",
+  "editor.renderWhitespace": "all",
+  "files.eol": "\n",
+  "files.encoding": "utf8",
+  "files.autoSaveDelay": 3000,
+  "editor.tabCompletion": "on",
+  "git.confirmSync": false,
+  "javascript.format.insertSpaceBeforeFunctionParenthesis": true,
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.colorTheme": "One Dark Pro",
+
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/*.code-search": true,
+    "**/settings.json": true,
+    "**/miniprogram_npm": true
+  },
+  "files.associations": {
+    "*.cjson": "jsonc",
+    "*.wxss": "css",
+    "*.wxs": "javascript"
+  },
+  "[vue]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[less]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[scss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "prettier.semi":false,
+  "prettier.singleQuote":true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true,
+    "source.organizeImports": false
+  },
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "vue-html",
+    "vue",
+    "typescript",
+    "typescriptreact"
+  ],
+  "eslint.enable": true,
+  "[json]": {
+    "editor.quickSuggestions": {
+      "strings": true
+    },
+    "editor.suggest.insertMode": "replace"
+  },
+  "emmet.includeLanguages": {
+    "wxml": "html"
+  },
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "gitlens.advanced.messages": {
+    "suppressGitMissingWarning": true
+  },
+  "files.autoSave": "afterDelay",
+  "workbench.editor.showTabs": true
+}
