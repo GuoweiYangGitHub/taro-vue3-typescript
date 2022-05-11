@@ -4,6 +4,7 @@
 [ -n "$CI" ] && exit 0
 
 # Format and submit code according to lintstagedrc.js configuration
-npm run lint:lint-staged
+npm run lint:eslint
+npm run lint:prettier
 
 echo '======================= 恭喜代码通过检测，正在提交! ======================='
