@@ -2,45 +2,50 @@
 // https://github.com/NervJS/taro/blob/next/packages/babel-preset-taro/README.md
 module.exports = {
   presets: [
-    ['taro', {
-      framework: 'vue3',
-      ts: true
-    }]
+    [
+      'taro',
+      {
+        framework: 'vue3',
+        ts: true
+      }
+    ]
   ],
   plugins: [
     [
-      "import",
+      'import',
       {
-        "libraryName": "@nutui/nutui",
-        "libraryDirectory": "dist/packages/_es",
+        libraryName: '@nutui/nutui',
+        libraryDirectory: 'dist/packages/_es',
         // customName自定义兼容国际化使用
-        "customName": (name, file) => {
+        customName: (name, file) => {
           if (name == 'Locale') {
-            return '@nutui/nutui/dist/packages/locale/lang';
+            return '@nutui/nutui/dist/packages/locale/lang'
           } else {
-            return `@nutui/nutui/dist/packages/_es/${name}`;
+            return `@nutui/nutui/dist/packages/_es/${name}`
           }
         },
-        "style": (name, file) => name.toLowerCase().replace('_es/', '') + '/index.scss',
-        "camel2DashComponentName": false
+        style: (name, file) =>
+          name.toLowerCase().replace('_es/', '') + '/index.scss',
+        camel2DashComponentName: false
       },
       'nutui3-vue'
     ],
     [
-      "import",
+      'import',
       {
-        "libraryName": "@nutui/nutui-taro",
-        "libraryDirectory": "dist/packages/_es",
+        libraryName: '@nutui/nutui-taro',
+        libraryDirectory: 'dist/packages/_es',
         // customName自定义兼容国际化使用
-        "customName": (name, file) => {
+        customName: (name, file) => {
           if (name == 'Locale') {
-            return '@nutui/nutui-taro/dist/packages/locale/lang';
+            return '@nutui/nutui-taro/dist/packages/locale/lang'
           } else {
-            return `@nutui/nutui-taro/dist/packages/_es/${name}`;
+            return `@nutui/nutui-taro/dist/packages/_es/${name}`
           }
         },
-        "style": (name, file) => name.toLowerCase().replace('_es/', '') + '/index.scss',
-        "camel2DashComponentName": false
+        style: (name, file) =>
+          name.toLowerCase().replace('_es/', '') + '/index.scss',
+        camel2DashComponentName: false
       },
       'nutui3-taro'
     ]

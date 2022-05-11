@@ -5,7 +5,7 @@ module.exports = {
   env: {
     browser: true,
     node: true,
-    es6: true, // 使用require就不会报错了
+    es6: true // 使用require就不会报错了
   },
   extends: ['taro/vue3'],
   /**
@@ -21,20 +21,18 @@ module.exports = {
     // 强制使用一致的反勾号、双引号或单引号
     quotes: [
       'error',
-      'single', // backtick、double、single
+      'single' // backtick、double、single
     ],
     // 要求或禁止使用分号代替 ASI
     semi: ['error', 'never'],
     'no-console': [
       'off',
       {
-        allow: ['log', 'warn', 'error', 'info'], // "allow" 是个字符串数组，包含允许使用的console 对象的方法
-      },
+        allow: ['log', 'warn', 'error', 'info'] // "allow" 是个字符串数组，包含允许使用的console 对象的方法
+      }
     ],
     // 禁止空格和 tab 的混合缩进
     'no-mixed-spaces-and-tabs': ['error', 'smart-tabs'],
-    // 强制在 function的左括号之前使用一致的空格
-    // 'space-before-function-paren': [2, 'always'],
     // 禁止或强制在单行代码块中使用空格(禁用)
     'block-spacing': [1, 'never'],
 
@@ -52,14 +50,15 @@ module.exports = {
     // 禁止不必要的布尔转换
     'no-extra-boolean-cast': 2,
     // 禁止不必要的括号 //(a * b) + c;//报错
-    'no-extra-parens': 0,
-
+    'no-extra-parens': 2,
+    'no-implicit-coercion': 1, //禁止隐式转换
+    'consistent-return': 0,
     // 强制所有控制语句使用一致的括号风格
-    curly: [2, 'all'],
+    curly: ['error', 'multi'],
     // 禁止 catch 子句的参数与外层作用域中的变量同名
     'no-catch-shadow': 0,
     // 不允许标签与变量同名
-    'no-label-var': 2,
+    'no-label-var': 0,
     // 禁用特定的全局变量
     'no-restricted-globals': 2,
     // 禁止 var 声明 与外层作用域的变量同名
@@ -91,8 +90,8 @@ module.exports = {
       2,
       {
         before: false,
-        after: true,
-      },
+        after: true
+      }
     ],
     // 控制逗号在行尾出现还是在行首出现 (默认行尾)
     // http://eslint.org/docs/rules/comma-style
@@ -114,15 +113,15 @@ module.exports = {
       2,
       {
         beforeColon: false,
-        afterColon: true,
-      },
+        afterColon: true
+      }
     ],
     // 要求在注释周围有空行 ( 要求在块级注释之前有一空行)
     'lines-around-comment': [
       2,
       {
-        beforeBlockComment: true,
-      },
+        beforeBlockComment: true
+      }
     ],
     'func-style': 0,
     // 强制回调函数最大嵌套深度 5层
@@ -150,8 +149,8 @@ module.exports = {
       2,
       {
         newIsCap: true,
-        capIsNew: false,
-      },
+        capIsNew: false
+      }
     ],
     // 要求调用无参构造函数时有圆括号
     'new-parens': 2,
@@ -178,8 +177,8 @@ module.exports = {
       'error',
       {
         max: 1,
-        maxBOF: 1,
-      },
+        maxBOF: 1
+      }
     ],
     // 不允许否定的表达式
     'no-negated-condition': 0,
@@ -214,9 +213,9 @@ module.exports = {
       {
         overrides: {
           '?': 'before',
-          ':': 'before',
-        },
-      },
+          ':': 'before'
+        }
+      }
     ],
     // 要求或禁止块内填充
     'padded-blocks': 0,
@@ -241,8 +240,8 @@ module.exports = {
       2,
       {
         words: true,
-        nonwords: false,
-      },
+        nonwords: false
+      }
     ],
     // 强制在注释中 // 或 /* 使用一致的空格
     'spaced-comment': [
@@ -255,9 +254,9 @@ module.exports = {
           'eslint',
           'eslint-disable',
           '*package',
-          '!',
-        ],
-      },
+          '!'
+        ]
+      }
     ],
     // 要求或禁止 Unicode BOM
     'unicode-bom': 2,
@@ -279,16 +278,16 @@ module.exports = {
       2,
       {
         before: true,
-        after: true,
-      },
+        after: true
+      }
     ],
     // 强制 generator 函数中 * 号周围使用一致的空格
     'generator-star-spacing': [
       2,
       {
         before: true,
-        after: true,
-      },
+        after: true
+      }
     ],
     // 禁止修改类声明的变量
     'no-class-assign': 2,
@@ -339,8 +338,8 @@ module.exports = {
       0,
       {
         vars: 'all', // all 检测所有变量，包括全局环境中的变量。这是默认值。
-        args: 'none', // none - 不检查参数。
-      },
-    ],
-  },
-};
+        args: 'none' // none - 不检查参数。
+      }
+    ]
+  }
+}

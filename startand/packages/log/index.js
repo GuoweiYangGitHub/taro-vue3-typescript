@@ -1,32 +1,32 @@
-import Taro from "@tarojs/taro";
+import Taro from '@tarojs/taro'
 
-var log = Taro.getRealtimeLogManager ? Taro.getRealtimeLogManager() : null;
+let log = Taro.getRealtimeLogManager ? Taro.getRealtimeLogManager() : null
 
 export default {
   debug() {
-    if (!log) return;
-    log.debug.apply(log, arguments);
+    if (!log) return
+    log.debug.apply(log, arguments)
   },
   info() {
-    if (!log) return;
-    log.info.apply(log, arguments);
+    if (!log) return
+    log.info.apply(log, arguments)
   },
   warn() {
-    if (!log) return;
-    log.warn.apply(log, arguments);
+    if (!log) return
+    log.warn.apply(log, arguments)
   },
   error() {
-    if (!log) return;
-    log.error.apply(log, arguments);
+    if (!log) return
+    log.error.apply(log, arguments)
   },
   setFilterMsg(msg) {
-    if (!log || !log.setFilterMsg) return;
-    if (typeof msg !== 'string') return;
-    log.setFilterMsg(msg);
+    if (!log || !log.setFilterMsg) return
+    if (typeof msg !== 'string') return
+    log.setFilterMsg(msg)
   },
   addFilterMsg(msg) {
-    if (!log || !log.addFilterMsg) return;
-    if (typeof msg !== 'string') return;
-    log.addFilterMsg(msg);
-  },
-};
+    if (!log || !log.addFilterMsg) return
+    if (typeof msg !== 'string') return
+    log.addFilterMsg(msg)
+  }
+}
