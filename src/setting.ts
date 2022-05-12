@@ -1,8 +1,6 @@
 // 小程序的一些默认配置
 import Taro from '@tarojs/taro'
 import { ConfigSetting } from '/@/types/setting'
-const { miniProgram } = Taro.getAccountInfoSync()
-const systemInfo = Taro.getSystemInfoSync()
 
 // 根据版本切换不同域名
 function checkEnvVersionHost (envVersion: string) {
@@ -26,6 +24,25 @@ function checkEnvVersionHost (envVersion: string) {
 
   return host
 }
+
+// ==================== 兼容h5不报错 =========================
+let miniProgram
+let systemInfo
+
+if (Taro.getEnv() == 'WEAPP') {
+  miniProgram = Taro.getAccountInfoSync().miniProgram
+  systemInfo = Taro.getSystemInfoSync()
+} else {
+  miniProgram = {
+    envVersion: ''
+  }
+  systemInfo = {
+    safeArea: {
+      top: 20
+    }
+  }
+}
+// ==================== 兼容h5不报错 =========================
 
 const setting:ConfigSetting = {
 

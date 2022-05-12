@@ -4,6 +4,34 @@
 
 - taro + vue3 + typescript +nutui + pinia
 
+## 链接
+
+- [taro](https://taro-docs.jd.com/taro/docs/GETTING-STARTED)
+- [vue3](https://v3.cn.vuejs.org/)
+- [typescript](https://www.tslang.cn/docs/home.html)
+- [nutui](https://nutui.jd.com/3x/index.html#/icon)
+- [pinia](https://pinia.vuejs.org/core-concepts/outside-component-usage.html#single-page-applications)
+
+## 开发
+
+### 快速开始
+
+```js
+// npm install
+
+// npm run dev:weapp
+```
+
+### 命名规范
+
+> 大部分都是用驼峰命名。部分使用首字母驼峰命名法。
+
+- `components` 里面使用首字母驼峰命名法。 例如： `Navbar`
+- `pages` 里面的`变量`使用驼峰命名法。例如：`badgeHall`
+- `styles` 里面的`变量`及`类名`使用驼峰命名法。例如：`navbarHeight`
+- `enums` 枚举里面的枚举 使用`首字母驼峰命名法`。例如：`RequestEnum`
+- `types` 里面使用`首字母驼峰命名法`。例如：`RetryRequest`
+
 ## 目录结构
 
 ```text
@@ -53,24 +81,6 @@ jinga
  │   │   └── index.ts
  │   ├── index.html
  │   ├── pages
- │   │   ├── badgeHall
- │   │   │   ├── index.config.ts
- │   │   │   ├── index.scss
- │   │   │   └── index.vue
- │   │   ├── center
- │   │   │   ├── index.config.ts
- │   │   │   ├── index.scss
- │   │   │   └── index.vue
- │   │   ├── index
- │   │   │   ├── index.config.ts
- │   │   │   ├── index.scss
- │   │   │   └── index.vue
- │   │   ├── loading
- │   │   │   ├── index.config.ts
- │   │   │   ├── index.scss
- │   │   │   └── index.vue
- │   │   └── mall
- │   │       └── shop
  │   ├── plugins
  │   │   ├── index.ts
  │   │   ├── mui.ts
